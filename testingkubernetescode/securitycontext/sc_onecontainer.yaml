@@ -1,0 +1,30 @@
+# Este yaml tiene como objetivo de configurar un security context en un contenedor especifico
+apiVersion: v1
+kind: Pod
+metadata:
+  creationTimestamp: null
+  labels:
+    run: security-context-demo
+  name: security-context-demo
+spec:
+  securityContext:
+    runAsUser: 1000 # - para el nginx es necesario que el contenedor tenga permisos root
+    runAsGroup: 1000 # - para el nginx es necesario que el contenedor tenga permisos como root
+    fsGroup: 2000 # esto aplicara a todas las acciones del contenedor sobre el volumen declarado
+  volumes:
+  - name: demo-sc-nginx
+    emptyDir: {}
+  containers:
+  - image: nginx
+    name: security-context-demo
+    resources: {}
+    securityContext:
+      runAsUser: 0 # similar a esto es : runAsNonRoot: false
+      runAsGroup: 0
+      #fsGroup: 1000 - no es posible configurar un fsgroup en un securityContext del contenedor
+    volumeMounts:
+    - name: demo-sc-nginx
+      mountPath: /data/demo
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}

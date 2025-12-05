@@ -1,0 +1,33 @@
+resources:
+  - nginx-deploy.yaml
+  - nginx-service.yaml
+
+#labels:
+#  - pairs:
+#      cluster: minikube
+
+# Cambiar el numero de replicas utilizando patches Json6902
+patches:
+  - target:
+      kind: Deployment
+      name: testnginx
+  #change container
+    path: change_container.yaml
+
+  - target: 
+      kind: Service
+      name: nginxclusterip
+
+    path: add_label.yaml
+
+  
+#    
+#    patch: |-
+#      - op: replace #replace,remove,add
+#        path: /spec/replicas
+#        value: 2 
+
+# Cambiar el numero de replicas utilizando archivos yamls (StrategicMerge)
+
+#patches:
+  #- path: increase_replicas.yaml

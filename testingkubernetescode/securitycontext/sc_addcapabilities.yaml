@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  creationTimestamp: null
+  labels:
+    run: security-context-demo
+  name: security-context-demo
+spec:
+  containers:
+  - image: nginx
+    name: security-context-demo
+    resources: {}
+    securityContext:
+      capabilities:
+        add: ["NET_ADMIN", "SYS_TIME"] #agrega las 2 capacidades al contenedor security-context-demo
+        drop: ["KILL"] # para eliminar algunas de las capacidades por default
+        #add: ["ALL"] # Agrega todo las capacidades disponibles al contenedor
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}
+
+# La forma de comprobar las capacidades es visualizando el archivo en la ubicacion /proc/1/status en el contenedor
+# luego decodificamos el resultado del valor de capPrm (Permitted capabilities) con el siguiente comando:
+# capsh --decode=00000000a80425fb, de esta forma se puede verificar las capacidades del contenedro

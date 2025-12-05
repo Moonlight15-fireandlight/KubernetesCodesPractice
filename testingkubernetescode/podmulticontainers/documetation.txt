@@ -1,0 +1,2 @@
+Ejemplos de tipo de common design patterns and use-cases for combining multiple containers: 
+https://matthewpalmer.net/kubernetes-app-developer/articles/multi-container-pod-design-patterns.html#sidecar-pattern-example

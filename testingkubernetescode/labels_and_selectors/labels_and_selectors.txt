@@ -1,0 +1,36 @@
+
+Operators in labels
+
+Tres tipos de operadores son admitidos: =, ==; != 
+
+----
+
+Set-based requirement
+
+Esto te permite filtrar keys de acuerdo a un conjunto de valores. 3 tipos de operadores estan disponibles: in, notin y exists
+
+environment in (production, qa)
+
+tier notin (frontend, backend)
+
+partition
+
+-------------
+
+kubectl get all --selector env=prod, bu=finance, tier=frontend
+
+kubectl get pods -l 'env in (prod), bu in (finance), tier in (frontend)'
+
+kubectl get pod -l env=production,bu=finance,tier=frontend
+
+---
+
+Es posible agregar un label a un conjunto de pods que tenga un label en especifico :
+
+kubectl get pod -l app=test -L env
+
+
+¿ Cual es la diferencia entre un replicaset y un deployment ?
+
+
+Agregar un pod externo, para que un servicio lo pueda alcanzar

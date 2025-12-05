@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    app: flaskapp
+  name: flaskapp
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: flaskapp
+  strategy: {}
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: flaskapp
+    spec:
+      containers:
+      - image: 640109666574.dkr.ecr.us-west-2.amazonaws.com/githubcicd/flasktest1:latest
+        name: flasktest1
+        resources: {}
+      imagePullSecrets:
+      - name: myregistrykey
+status: {}

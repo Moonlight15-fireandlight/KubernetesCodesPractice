@@ -1,0 +1,33 @@
+# En esta yaml se comprueba que tambien es posible configurar los recursos a nivel de pod para que este aplice a los contenedores que 
+# no tienen un recurso asignado
+
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: resource-pod
+  name: resource-pod
+  namespace: testing-resources
+spec:
+  resources:
+    limits:
+      cpu: "1"
+      memory: "200Mi"
+    requests:
+      cpu: "1"
+      memory: "100Mi"
+  containers:
+  - image: nginx
+    name: test-nginx
+    resources:
+      limits:
+        cpu: "500m"
+        memory: "100Mi"
+      requests:
+        cpu: "500m"
+        memory: "50Mi"
+  - image: jenkins/jenkins
+    name: test-jenkins
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}

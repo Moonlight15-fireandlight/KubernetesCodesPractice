@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    name: testnginx
+  name: testnginx
+  namespace: {{ .Values.namespace }}
+spec:
+  replicas: {{ .Values.replicsa }}
+  selector:
+    matchLabels:
+      run: testnginx
+  strategy: {}
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        run: testnginx
+    spec:
+      containers:
+      - image: {{ .Values.image.name }}
+        name: nginx
+        resources: {}
+status: {}

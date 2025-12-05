@@ -1,0 +1,41 @@
+helm list 
+helm create <name-chart>
+
+# to delete a release
+
+helm -n <namespace> uninstall <release-name> 
+
+# to list all repo
+
+helm repo list
+
+# to update a repo
+
+helm repo update 
+
+# to visualize un chart especifico del repositorio
+
+helm search repo <name-chart> --versions
+
+# to upgrade a release
+
+helm upgrade -- set <name-value-field>=<field-value> <name-release> <name-chart> 
+
+helm upgrade --set replicaCount=3 internal-issue-report-apache bitnami/apache
+
+# to see the values of a chart from the repo 
+
+helm show values <name-char2t> , si desea agrege un Grep para obtener el valor que desea editar 
+
+# This command install a chart archive.
+
+helm install internal-issue-report-apache bitnami/apache --set replicaCount=2
+
+helm install <name-release> <name-chart> --set <valor del campo a modificar>
+
+
+
+
+
+
+

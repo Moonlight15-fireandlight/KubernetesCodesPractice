@@ -1,0 +1,74 @@
+# Existe un cluster de minikube que presenta 2 nodos: 
+- multinode-demo (control-plane)
+- multinode-demo-m02
+
+Para el primer laboratorio de taint y nodos:
+- Agregamos un taint a los dos nodos (debido a que en minikube el control-plane no presenta un taint por default)
+- Creamos un pod con la imagen de nginx sin ningun toleration
+- Deberiamos comprobar que el status del pod debe encontrarse en Pending
+
+Solucion:
+
+1. Agregamos el taint al control-plane nodo con el siguiente comando:
+- kubectl taint node multinode-demo taintnode=minikube2:NoSchedule
+
+2. Agregamos el taint al segundo nodo con el siguiente comando:
+kubectl taint node multinode-demo-m02 taintnode=minikube:NoSchedule
+
+3. Crear un pod con el nombre nginx-pod con el siguiente comando:
+kubectl run nginx-pod --image=nginx
+
+4. Verificar el status del pod. Su status deberia encontrarse en Pending
+
+
+5. Ahora agregamos un toleration para que "aterrice" en el segundo nodo: 
+revisar el archivo yaml podtolerations.yaml
+
+6. Una vez desplegado el pod este deberia ubicarse en el segundo node (demo-m02)
+
+Para el segundo laboratorio intentaremos agregando un taint con solo el key y un effect; sin ningun value
+
+1. Agregar el siguiente taint al segundo nodo, mediante el siguiente comando: 
+kubectl taint node multinode-demo-m02 taintnode:NoSchedule
+
+2. Crear un pod con el toleration del multinode-demo-02, este debe tener un key: taintnode, value: Exist y Efect: NoSchedule, observar el archivo yaml:
+
+
+Un tercer laboratorio agregaremos varios taints a un nodo y probaremos la respuesta de un pod agregando tolerations :
+
+-kubectl taint nodes node1 key1=value1:NoSchedule
+
+-kubectl taint nodes node1 key1=value1:NoExecute
+
+-kubectl taint nodes node1 key2=value2:NoSchedule
+
+Agregar 2 tolerations para los nodos (node1):
+
+
+Verificar
+
+
+---
+
+Existen 3 tipos de efectos para los taints: NoExecute, NoSchedule, PreferNoSchedule
+
+---
+
+En casos donde el efecto del taint del node es "NoExecute" es posible utilizar el campo de tolerationSeconds (segundos)
+
+---
+
+Agregar un tipo de taint NoSchedule a un nodo donde un pod sin ningun toleration esta corriendo, seguira en el estado running. De lo contrario,
+si agregamos un taint del tipo NoExecute.
+
+
+Documentacion: https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
+
+---
+
+Para verificar el/los taint de un nodo ejecutar el siguiente comando: 
+
+kubectl describe node controlplane | grep -i taints
+
+
+

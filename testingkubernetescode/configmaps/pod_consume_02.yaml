@@ -1,0 +1,23 @@
+# Using Configmaps as environment variables
+apiVersion: v1
+kind: Pod
+metadata:
+  name: env-configmap
+  namespace: environment
+spec:
+  containers:
+    - name: app
+      #command: ["/bin/sh", "-c", " echo $USERNAME > /opt/printenv/env.txt "]
+      image: nginx
+      envFrom:
+        - configMapRef: #secretRef
+            name: test-configmap
+      volumeMounts:
+        - name: printenv
+          mountPath: /opt/printenv
+  volumes:
+    - name: printenv
+      emptyDir: {}
+
+# # El pod consume tood la data del configmap como variables (env variable)
+

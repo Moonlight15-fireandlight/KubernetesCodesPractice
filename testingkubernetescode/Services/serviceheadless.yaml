@@ -1,0 +1,25 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  creationTimestamp: null
+  labels:
+    name: testnginxheadless
+  name: nginxheadless
+spec:
+  ports:
+  - port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    run: testnginx
+  clusterIP: None
+status:
+  loadBalancer: {}
+---
+
+# Crear un pod adicional (nginxpod) para realizar una prueba del servicio mediante un curl o nslookup, utilizar la siguiente 
+# imagen: ubuntu/nginx
+# Con esta imagen es posible instalar el comando nslookup
+# Realizar un nslookup desde el nuevo pod al headless service: kubectl exec -it nginxpod -- nslookup nginxheadless
+

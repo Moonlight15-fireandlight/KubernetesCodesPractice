@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: test-configmap
+  #namespace: test
+data:
+  # property-like keys; each key maps to a simple value
+  USERNAME: "DB_HOST_PAUL"
+  PASSWORD: "MOONLIGHT"
+  TIME: 10
+
+#binaryData:
+
+ # username: REJfSE9TVF9QQVVMCg==
+ # password: dGVzdGluZ2NvbmZpZ21hcAo=
+
+#https://kubernetes.io/docs/concepts/configuration/configmap/#:~:text=Pods%20can%20consume%20ConfigMaps%20as,your%20applications%20are%20easily%20portable
+
+
+---
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: test-configmap
+  namespace: environment
+data:
+  # property-like keys; each key maps to a simple value
+  USERNAME: "USER_PAUL"
+  PASSWORD: "MOONLIGHT"

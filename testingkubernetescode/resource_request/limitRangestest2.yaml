@@ -1,0 +1,26 @@
+# Define default CPU limit and request to 150m and memory default request to 300Mi for Containers started with no 
+# cpu and memory requests in their specs.
+
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: cpu-resource-constraint
+spec:
+  limits:
+  - default: # this section defines default limits
+      cpu: 150m
+      memory: 300Mi
+    defaultRequest: # this section defines default requests
+      cpu: 150m
+      memory: 300Mi
+        #max: # max and min define the limit range
+      #cpu: "1"
+        #min:
+      #cpu: 100m
+    type: Container
+
+---
+
+# Si tu creas un pod en el namespace default su contenedor debera tener asignado dichos requerimientos y limites (cpu and memory)
+
+#Documentacion: https://kubernetes.io/docs/concepts/policy/limit-range/

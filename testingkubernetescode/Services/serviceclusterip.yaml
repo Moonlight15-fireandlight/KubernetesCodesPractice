@@ -1,0 +1,52 @@
+#El deploy se creo mediante los siguientes pasos:
+# 1) kubectl expose deploy testnginx --port 80 --name nginxclusterip --dry-run=client -o yaml 
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    name: testnginx
+  name: testnginx
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      run: testnginx
+  strategy: {}
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        run: testnginx
+    spec:
+      containers:
+      - image: nginx
+        name: nginx
+        resources: {}
+status: {}
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  creationTimestamp: null
+  labels:
+    name: testnginx
+  name: nginxclusterip
+spec:
+  ports:
+  - port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    run: testnginx
+status:
+  loadBalancer: {}
+
+
+# Reto: Crear un pod (en el mismo namespace o otro) y hacer un curl al serivicio.. Debe aparecer la imagen default del nginx 
+

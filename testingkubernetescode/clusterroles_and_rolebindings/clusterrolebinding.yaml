@@ -1,0 +1,49 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  creationTimestamp: null
+  name: nginxbinding
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: nginx_clusterrole
+subjects:
+- kind: ServiceAccount
+  name: test
+  namespace: ngninxns
+
+---
+
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  creationTimestamp: "2025-05-01T15:34:10Z"
+  name: test
+  namespace: nginxns
+  resourceVersion: "826"
+  uid: fc5e3180-7940-4542-b7f3-819803ed80cd
+
+---
+
+apiVersion: v1
+kind: Pod
+metadata:
+  creationTimestamp: null
+  labels:
+    run: nginxtest
+  name: nginxtest
+  namespace: nginxns
+#automountServiceAccountToken: false
+spec:
+  containers:
+  - image: nginx
+    name: nginxtest
+    resources: {}
+  automountServiceAccountToken: false # to secure the pod assigned the default serviceaccount
+  serviceAccountName: test
+  dnsPolicy: ClusterFirst
+  restartPolicy: OnFailure
+status: {}
+
+## para probar que el service account tiene los permisos asignados correctamente: 
+# kubectl auth can-i list pods --as=system:serviceaccount:ngninxns:test

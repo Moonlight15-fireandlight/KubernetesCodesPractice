@@ -1,0 +1,35 @@
+#spec.containers[].resources.limits.cpu
+#spec.containers[].resources.limits.memory
+# 1 G,M,K (1K = 1000 bytes), 1Gi, Mi, Ki (1ki = 1024 bilibites)
+apiVersion: v1
+kind: Pod
+metadata:
+  creationTimestamp: null
+  labels:
+    run: resource-pod
+  name: resource-pod
+spec:
+  containers:
+  - image: nginx
+    name: test-nginx
+    resources:
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+      requests:
+        cpu: "250m"
+        memory: "64Mi"
+  - image: jenkins/jenkins
+    name: test-jenkins
+    resources:
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+      requests:
+        cpu: "250m"
+        memory: "64Mi"
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}
+
+#If some Pods containers have no resource requests/limits set, then by default those are considered to use more than requested. 

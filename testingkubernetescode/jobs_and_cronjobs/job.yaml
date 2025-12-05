@@ -1,0 +1,17 @@
+apiVersion: batch/v1
+kind: Job
+metadata: 
+  name: throw-dice-job
+spec:
+  backoffLimit: 15 # Establece el numero maximo de intentos para considerar el job como falla, por default es 6
+  completions: 3 # Establece el numero de pods existosos a cumplir para que el job se considere completo
+  parallelism: 3 # Numero de pods que corren al instante (#paralelism < completions)
+  activeDeadlineSeconds: 100 # Tiempo en segundos para que un job finalice como falla
+  template:
+    spec:
+      containers:
+      -  image: kodekloud/throw-dice
+         name: throw-dice
+      restartPolicy: Never 
+      #restartPolicy: Always 
+      #restartPolicy: OnFailure     

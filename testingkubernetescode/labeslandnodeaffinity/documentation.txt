@@ -1,0 +1,55 @@
+# Agregar labels a un nodo
+kubectl label nodes <your-node-name> disktype=ssd
+# Que son los node selectors ?:
+nodeSelector is the simplest way to constrain Pods to nodes with specific labels
+# Revisar los labels del nodo a seleccionar con el siguiente comando:
+kubectl get node <your-node-name> --show-labels
+
+Ejemplo:
+ver archivo yaml: nodelabel.yaml
+
+-- NodeAffinity--
+Affinity/anti-affinity gives you more control over the selection logic than nodeSelector. A comparacion del nodeSelector la affinity te da
+mas posibilidades de crear reglas(condiciones) para la asignacion de pods en los nodos.
+La anti-affinity es posible definir con los operadores (NotIn and DoesNotExist)
+Existen 2 tipos de affinity:
+- requiredDuringSchedulingIgnoredDuringExecution: 
+
+- preferredDuringSchedulingIgnoredDuringExecution: 
+
+- requiredDuringSchedulingRequiredDuringExecution:
+
+
+1. Practicar con los Operatos del NodeAffinity
+- In
+- NotIn
+- Exists (para labels que solo tiene un key y ningun value)
+- DoesNotExist	(para labels que tiene 1 key)
+
+Agregar los labes a cada uno de los nodos:
+
+app=blue, 
+node=controlplane
+
+
+
+
+
+
+-------
+
+Observacion: Using spec.nodeName overrules using nodeSelector or affinity and anti-affinity rules.nodeName is intended for use by 
+custom schedulers or advanced use cases where you need to bypass any configured schedulers.
+
+Tambien es posible hacer como un "bypass" al scheduler y manualmente especificar un nodo para un pod, esto se realiza agregando el campo
+.spec.nodeName, este no funciona si el taint del nodo es del tipo NoExecute. la propiedad nodeName pasa
+
+
+---
+
+Laboratorio:
+Problema: El usar nodeaffinities no te asegura que un nodo especifico reciba los pods que este quiere y el usar taints - tolerations
+no determina que un pod especifico se diriga al nodo de destino. 
+
+Hipotesis: Utilizar el nodeafiniti y taint and tolerations ( Recursos o capacidads? ) a la vez puede asegurar que un pod se diriga
+al nodo deseado, sin ningun error.

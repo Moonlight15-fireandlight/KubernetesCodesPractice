@@ -1,0 +1,25 @@
+#Create a ConfigMap or use an existing one.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mypod
+  #namespace: test
+spec:
+  containers:
+  - name: mypod
+    image: nginx
+    volumeMounts:
+    - name: test
+      mountPath: /etc/test
+      readOnly: true
+  volumes:
+  - name: test
+    configMap: #secret
+      name: test-configmap #secretName
+      ## Si solicita que solo un key del configmap se guarden en un archivo
+      items: 
+        - key: USERNAME
+          path: username.txt
+
+###
+

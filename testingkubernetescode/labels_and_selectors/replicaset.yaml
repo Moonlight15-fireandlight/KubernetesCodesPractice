@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: frontend
+  labels:
+    app: testing
+
+spec:
+  # modify replicas according to your case
+  replicas: 3
+  selector:
+    matchLabels:
+      tier: frontend
+      app: test
+  template:
+    metadata:
+      labels:
+        tier: frontend
+        app: test
+    spec:
+      containers:
+      - name: nginxtest
+        image: nginx

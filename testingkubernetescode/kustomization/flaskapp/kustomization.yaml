@@ -1,0 +1,10 @@
+kind: Kustomization
+
+resources:
+  - secret-flaskapp.yaml
+  - service-flaskapp.yaml
+  - deploy-flaskapp.yaml
+
+commonLabels:
+  app: flask
+  #cluster: minikube

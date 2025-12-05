@@ -1,0 +1,29 @@
+#kind:
+kind: Kustomization
+
+resources:
+  - app-flask/
+  - app-nginx/
+  # - app-flask/deployment.yaml
+
+#commonLabels:
+#  sandbox: dev
+
+labels:
+  - pairs:
+      cluster: minikube
+
+images:
+  - name: postgres
+    newName: mysql
+
+patch:
+  - path: 
+
+
+#namePrefix: minikube-
+
+#nameSuffix: -test
+
+#namespace: lab
+# https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/

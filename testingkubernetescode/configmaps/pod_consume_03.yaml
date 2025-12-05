@@ -1,0 +1,30 @@
+# Using Configmaps as environment variables
+apiVersion: v1
+kind: Pod
+metadata:
+  name: testing1
+  #namespace: environment
+spec:
+  containers:
+  - name: envars-test-container
+    image: nginx
+    #command: ["/bin/sh", "-c", " while true; do date; sleep $TIME; done > /opt/time/time-check.log "]
+    command: ["/bin/sh", "-c", " while true; do echo 'test configmap'; sleep $TIME; done > /opt/time/time-check.log "]
+    env:
+    - name: TIME
+      valueFrom:
+        configMapKeyRef: #secretKeyRef
+          name: test-configmap
+          key: TIME
+
+    volumeMounts:
+        - name: vol-log
+          mountPath: /opt/time
+
+  volumes:
+    - name: vol-log
+      emptyDir: {}
+
+
+# El pod logra consumir solo un valor del configmap como variable de ambiente (env var)
+

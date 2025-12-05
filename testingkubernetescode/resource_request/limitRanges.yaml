@@ -1,0 +1,43 @@
+# Un LimitRange es una política para restringir las asignaciones de recursos (límites y solicitudes) que puede especificar para cada tipo de objeto aplicable en un namespace.
+# the LimitRange admission controller applies default request and limits values for all Pods that not set requirements
+
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: cpu-resource-constraint
+spec:
+  limits:
+  - default: # this section defines default limits
+      cpu: 500m
+    defaultRequest: # this section defines default requests
+      cpu: 500m
+    max: # max and min define the limit range
+      cpu: "1"
+    min:
+      cpu: 100m
+    type: Container
+
+---
+
+apiVersion: v1
+kind: Pod
+metadata:
+  creationTimestamp: null
+  labels:
+    run: testinnginx
+  name: testinnginx
+spec:
+  containers:
+  - image: nginx
+    name: testinnginx
+    resources:
+      requests:
+        cpu: "600m"
+      limits:
+        cpu: "900m"
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}
+
+# Todo pod que se cree en el mismo namespace del LimitRange tendra esos recursos asignados si no tiene los suyos propios
+# Que pasa si me paso ese limite.. hacer mas pruebas
